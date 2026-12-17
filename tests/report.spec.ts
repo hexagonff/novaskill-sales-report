@@ -57,7 +57,7 @@ async function visibleFocus(control: Locator) {
 test('Видимый вывод, шесть разделов и исходные факты с единицами', async ({ page }) => {
   await expect(page.locator('main > section')).toHaveCount(6)
   await expect(page.locator('.verdict')).toBeInViewport({ ratio: 1 })
-  await expect(page.locator('.verdict')).toContainText('поэтапно')
+  await expect(page.locator('.verdict strong')).toHaveText('Рекомендуем поэтапно перейти от подрядчика к своей команде')
   await expect(page.locator('.verdict')).toContainText('12–13 человек')
   await expect(page.locator('.report-period')).toHaveText('Июнь — август 2026')
   await expect(page.locator('.overview-metrics dd:first-of-type')).toHaveText(['+91,3%', '8 ч 40 мин', '7 менеджеров'])

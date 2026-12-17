@@ -38,10 +38,11 @@ export function OverviewSection() {
       <CoverLines />
       <div className="report-width relative">
         <h1 id="title">Собственный отдел продаж</h1>
-        <p className="verdict">
-          <strong>Переходить поэтапно.</strong> Для пробного запуска — <b>{recommendedMin}–{recommendedMax} человек</b> при 5/2
-          с учётом резерва. На пиках подключать подрядчика.
-        </p>
+        <div className="verdict">
+          <p><strong>Рекомендуем поэтапно перейти от подрядчика к своей команде</strong></p>
+          <p>Для пробного запуска — <b>{recommendedMin}–{recommendedMax} человек</b> при графике 5/2 с учётом резерва.</p>
+          <p>В пиковые дни оставьте часть заявок подрядчику.</p>
+        </div>
         <dl className="panel overview-metrics">
           <div>
             <dt><span className="metric-icon blue"><Icon name="growth" size={23}/></span>Рост тёплых контактов</dt>

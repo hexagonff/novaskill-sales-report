@@ -79,8 +79,13 @@ nav a:focus-visible { outline-offset: 0; }
   position: relative; isolation: isolate; padding-top: 41px; overflow: clip;
   background: linear-gradient(182deg, #edf2ff 0%, var(--page) 94%);
 }
-.cover-lines { position: absolute; z-index: -1; width: 58%; height: 258px; right: 0; top: -4px; }
-.verdict { color: var(--subtle); max-width: 575px; margin-block: 14px 29px; font-size: 1.1rem; line-height: 1.52; }
+.cover-lines { position: absolute; z-index: -1; width: min(51%, 100% - 41rem); height: 258px; right: 0; top: -4px; }
+.verdict {
+  margin-block: 22px 30px; padding-left: 16px; border-left: 3px solid var(--blue);
+  color: var(--subtle); font-size: 1.03125rem; line-height: 1.5;
+}
+.verdict p { text-wrap: balance; }
+.verdict p:first-child { margin-bottom: 5px; font-size: 1.25rem; line-height: 1.35; letter-spacing: -.02em; }
 .verdict strong, .verdict b { color: var(--text); font-weight: 640; }
 .verdict b { white-space: nowrap; }
 .overview-metrics { display: grid; grid-template-columns: repeat(3, 1fr); padding-block: 25px; }
@@ -178,7 +183,7 @@ footer span { color: var(--subtle); font-weight: 570; }
 @container report (max-width: 72rem) {
   main { --panel-pad: 22px; --gap: 16px; }
   .report-width { width: calc(100% - 64px); }
-  .cover-lines { width: 52%; }
+  .cover-lines { height: 200px; }
   .overview-metrics > div { padding-left: 75px; }
   .metric-icon { left: 20px; width: 40px; height: 40px; border-radius: 12px; }
   .overview-metrics dd:first-of-type { font-size: 1.9375rem; }
@@ -199,8 +204,9 @@ footer span { color: var(--subtle); font-weight: 570; }
   #sections { width: 100%; justify-content: space-between; }
   .overview-metrics dt { font-size: .875rem; }
   h1 { font-size: 2.25rem; }
-  .cover-lines { width: 42%; height: 208px; top: 0; }
-  .verdict { max-width: 470px; font-size: 1rem; }
+  .cover-lines { width: min(42%, 100% - 31rem); height: 100px; top: -2px; }
+  .verdict { font-size: 1rem; }
+  .verdict p:first-child { font-size: 1.125rem; }
   .overview-metrics { padding-block: 20px; }
   .overview-metrics > div { padding-inline: 20px 10px; }
   .metric-icon { position: static; width: 32px; height: 32px; border-radius: 9px; }
@@ -231,7 +237,7 @@ footer span { color: var(--subtle); font-weight: 570; }
   h2 { font-size: 1.5rem; }
   h3 { font-size: 1.1rem; }
   .cover-lines { width: clamp(0px, 100% - 10.5rem, 55%); right: -44px; top: -6px; height: 115px; }
-  .verdict { max-width: 36em; font-size: .9375rem; margin-block: 12px 20px; }
+  .verdict { padding-left: 12px; font-size: .9375rem; margin-block: 18px 22px; }
   .panel { border-radius: 15px; }
   .overview-metrics { grid-template-columns: 1fr; padding: 0 18px; }
   .overview-metrics > div { padding: 15px 0 15px 54px; }
