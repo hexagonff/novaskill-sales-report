@@ -82,8 +82,21 @@
 .decision-heading button:hover { background: #2143c7; }
 .decision-heading button:active { background: #1c37a7; }
 .decision-heading button[aria-expanded=true] svg { transform: rotate(180deg); }
-#decision-steps { color: var(--subtle); line-height: 1.55; margin-top: 16px; text-wrap: pretty; }
-#decision-steps > p { max-width: 100ch; }
+#decision-steps {
+  display: grid; grid-template-rows: 1fr; opacity: 1;
+  color: var(--subtle); line-height: 1.55; text-wrap: pretty;
+}
+#decision-steps[inert] { grid-template-rows: 0fr; opacity: 0; visibility: hidden; }
+.decision-content { min-height: 0; overflow: hidden; }
+.decision-content > p { max-width: 100ch; }
+.decision-content > p:first-child { margin-top: 16px; }
+@media (prefers-reduced-motion: no-preference) {
+  .decision-heading button svg { transition: transform 200ms ease-in-out; }
+  #decision-steps { transition: grid-template-rows 240ms cubic-bezier(.25,.8,.3,1), opacity 180ms ease-out; }
+  #decision-steps[inert] {
+    transition: grid-template-rows 190ms ease-in-out, opacity 150ms ease-in, visibility 0s 190ms;
+  }
+}
 #decision-steps strong { color: var(--text); font-weight: 630; }
 #decision-steps ol {
   margin: 22px 0; padding: 22px 0; border-block: 1px solid #d0dcf9;

@@ -141,6 +141,25 @@ test('Стрелки и границы диапазона, мощность и �
   await visibleFocus(shift)
 })
 
+test('План перехода плавно раскрывается и сворачивается', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const steps = page.locator('#decision-steps')
+  const button = toggle(page)
+  await steps.evaluate(element => {
+    element.addEventListener('transitionend', event => {
+      if ((event as TransitionEvent).propertyName === 'grid-template-rows') {
+        element.setAttribute('data-test-state', element.clientHeight ? 'open' : 'closed')
+      }
+    })
+  })
+  await button.click()
+  await expect(steps).toHaveAttribute('data-test-state', 'open')
+  await expect(steps).toBeVisible()
+  await button.press('Space')
+  await expect(steps).toHaveAttribute('data-test-state', 'closed')
+  await expect(steps).toBeHidden()
+})
+
 test('Независимые состояния, клавиатура и возврат к начальным значениям', async ({ page }) => {
   const button = toggle(page)
   const details = page.locator('#decision-steps')
